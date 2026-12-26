@@ -1,5 +1,5 @@
 services:
-  lattice-cast:
+  homun-cast:
     image: nginx:alpine
     ports:
       - "${NGX_PORT}:${NGX_PORT}"
@@ -117,7 +117,7 @@ services:
       POSTGRES_PASSWORD: dba_pws
       POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD}
       POSTGRES_MGR_PASSWORD: ${POSTGRES_MGR_PASSWORD}
-      TEST_NETWORK: ${COMPOSE_PROJECT_NAME:-lattice-cast}_lc-network
+      TEST_NETWORK: ${COMPOSE_PROJECT_NAME:-homun-cast}_lc-network
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./migration:/jetbase
@@ -178,7 +178,7 @@ services:
     # http://localhost:${NGX_PORT}/, FE fetches http://localhost:${NGX_PORT}/api/...
     network_mode: host
     depends_on:
-      - lattice-cast
+      - homun-cast
       - browser
     tty: true
     stdin_open: true
@@ -219,7 +219,7 @@ services:
       - sh
       - -c
       - >-
-        socat TCP-LISTEN:$${NGX_PORT},bind=127.0.0.1,fork,reuseaddr TCP:lattice-cast:$${NGX_PORT} &
+        socat TCP-LISTEN:$${NGX_PORT},bind=127.0.0.1,fork,reuseaddr TCP:homun-cast:$${NGX_PORT} &
         exec python3 -m playwright run-server --host 0.0.0.0 --port $${BROWSER_PORT}
     mem_limit: 2g
     cpus: 2.0

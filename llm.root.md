@@ -1,4 +1,4 @@
-# LatticeCast
+# HomunCast
 
 Self-hosted Airtable-like table engine. PM/CRM/workflow are seeded schemas and views, not separate domain backends.
 

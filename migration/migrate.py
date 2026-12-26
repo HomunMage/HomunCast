@@ -46,7 +46,7 @@ import test_retype_lock
 MIGRATION_DIR = Path(__file__).parent
 CHECKSUMS_FILE = MIGRATION_DIR / "checksums.txt"
 PG_IMAGE = "postgres:18"
-TEST_CONTAINER = "latticecast-migration-test"
+TEST_CONTAINER = "homuncast-migration-test"
 DBA_USER = "dba_user"
 DBA_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "dba_pws")
 APP_PASSWORD = os.environ.get("POSTGRES_APP_PASSWORD", "")
@@ -623,7 +623,7 @@ def step_dump() -> bool:
 
 def main() -> None:
     print("=" * 50)
-    print("  LatticeCast — Migration")
+    print("  HomunCast — Migration")
     print("=" * 50)
 
     if "--hash" in sys.argv:

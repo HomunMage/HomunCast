@@ -1,6 +1,6 @@
 // lib/backend/view_store.ts
 //
-// A sample of building a feature on LatticeCast's primitives: views.
+// A sample of building a feature on HomunCast's primitives: views.
 //
 // The server has no views. Each workspace gets an ordinary table `_config` with two
 // text columns, and a view is just a row of it:

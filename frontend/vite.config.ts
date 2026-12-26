@@ -18,7 +18,7 @@ const deployOrigin = process.env.VITE_DEPLOY_ORIGIN;
 // Same origin via nginx — use the nginx URL in dev, prod domain in prod.
 const backendUrls = {
 	development: `http://localhost:${ngxPort}`,
-	production: deployOrigin ?? 'https://lattice-cast.posetmage.com'
+	production: deployOrigin ?? 'https://homun-cast.posetmage.com'
 } as const;
 
 type BackendUrlMode = keyof typeof backendUrls;
@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
 	const isProduction = mode === 'production';
 
 	const allowedHosts: string[] | true =
-		safeMode === 'development' ? true : ['lattice-cast.posetmage.com'];
+		safeMode === 'development' ? true : ['homun-cast.posetmage.com'];
 
 	return {
 		base: isProduction ? projectBaseWithSlash : '/',

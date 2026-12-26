@@ -1,4 +1,4 @@
-"""Shared pytest fixtures for LatticeCast e2e tests.
+"""Shared pytest fixtures for HomunCast e2e tests.
 
 Fixtures auto-discovered by pytest — test files declare them by parameter name.
 """

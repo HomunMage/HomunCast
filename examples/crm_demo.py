@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 CRM demo — create a `crm-demo` table, seed 30 deals, install 2 extra
-LatticeQL dashboards on top of the template-provided "Sales Dashboard".
+HomunQL dashboards on top of the template-provided "Sales Dashboard".
 
-Stdlib only. Run against a live LatticeCast instance:
+Stdlib only. Run against a live HomunCast instance:
     python3 examples/crm_demo.py
     python3 examples/crm_demo.py --base-url http://localhost:13491 --user lattice
 
@@ -40,7 +40,7 @@ def login(base_url, user_name):
     return r["access_token"]
 
 
-# ── LatticeQL widget builders ───────────────────────────────────────────────
+# ── HomunQL widget builders ───────────────────────────────────────────────
 
 TBL = "crm-demo"
 OPEN_STAGES = '@["lead","qualified","proposal"]'
@@ -116,7 +116,7 @@ DEALS = [
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://localhost:13491")
-    ap.add_argument("--user", default="lattice", help="LatticeCast user_name")
+    ap.add_argument("--user", default="lattice", help="HomunCast user_name")
     ap.add_argument("--workspace", default=None, help="workspace_id or name (default: first owned)")
     args = ap.parse_args()
 

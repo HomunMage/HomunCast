@@ -22,4 +22,4 @@ dashboard block -> POST /tables/{table_id}/views/{view_name}/blocks/{block_id}/q
 - LQL `<`, `<=`, `>`, `>=` are numeric when either side is an `int` or `double`
   column or a numeric literal; empty or non-numeric cells read as NULL. A
   non-numeric literal is a 400; a database type error from the query is a 422.
-  `bucket()` takes an `int` column (epoch milliseconds). LatticeQL 0.6.5.
+  `bucket()` takes an `int` column (epoch milliseconds). HomunQL 0.6.5.

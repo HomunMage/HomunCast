@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from config.lattice_ql import compile_lql
+from config.homun_ql import compile_lql
 from middleware.auth import get_current_user, get_rls_session
 from models.user import User
 from repository.dashboard import DashboardRepository

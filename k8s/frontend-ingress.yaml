@@ -3,7 +3,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-frontend
-  namespace: lattice-cast
+  namespace: homun-cast
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     cert-manager.io/renew-before: 720h
@@ -19,10 +19,10 @@ spec:
   ingressClassName: nginx
   tls:
   - hosts:
-    - lattice-cast.posetmage.com
-    secretName: lattice-cast-tls-secret # Reference the Secret we created
+    - homun-cast.posetmage.com
+    secretName: homun-cast-tls-secret # Reference the Secret we created
   rules:
-  - host: lattice-cast.posetmage.com
+  - host: homun-cast.posetmage.com
     http:
       paths:
       - path: /

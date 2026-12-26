@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copy every table's views out of a LatticeCast that still has the view API
+# Copy every table's views out of a HomunCast that still has the view API
 # (0.94.x). RUN THIS BEFORE UPGRADING: V86 drops public.table_views.
 #
 #   LC_URL=https://host LC_TOKEN=... bash scripts/export_views.sh views.json

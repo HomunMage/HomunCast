@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from config.lattice_ql import compile_lql
+from config.homun_ql import compile_lql
 from core.db import get_fixed_identity_session
 from repository.dashboard import DashboardRepository
 from repository.table import TableRepository
@@ -29,7 +29,7 @@ async def query_announcements(
     body: AnnouncementQueryRequest,
     session: AsyncSession = Depends(get_fixed_identity_session(ANNOUNCEMENT_USER_ID)),
 ) -> dict[str, Any]:
-    """Run caller-provided LatticeQL against the read-only announcement data.
+    """Run caller-provided HomunQL against the read-only announcement data.
 
     This endpoint is intentionally public: callers do not need an app account.
     The backend always reads under the fixed announcement identity -- set by

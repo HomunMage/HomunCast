@@ -26,8 +26,8 @@ e2e-up:
 	# Backend workers do not reload bind-mounted source; test the current checkout.
 	$(COMPOSE) restart backend frontend
 	# Resolve upstream container addresses only after both services have restarted.
-	$(COMPOSE) restart lattice-cast
-	$(COMPOSE) up -d --wait --wait-timeout 120 backend frontend lattice-cast
+	$(COMPOSE) restart homun-cast
+	$(COMPOSE) up -d --wait --wait-timeout 120 backend frontend homun-cast
 	# Container health can precede proxy readiness; test the same URL pytest uses.
 	@for attempt in $$(seq 1 30); do \
 		if $(COMPOSE) exec -T e2e python -c 'import os, requests; base = os.environ["BASE_URL"]; assert requests.get(base + "/api/v1/status", timeout=3).status_code == 200; assert requests.get(base + "/status", timeout=3).status_code == 200' >/dev/null 2>&1; then \

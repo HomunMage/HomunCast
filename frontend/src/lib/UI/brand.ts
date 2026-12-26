@@ -1,2 +1,2 @@
-export const BRAND = 'LatticeCast';
-export const BRAND_DISPLAY = 'Lattice Cast';
+export const BRAND = 'HomunCast';
+export const BRAND_DISPLAY = 'Homun Cast';

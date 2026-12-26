@@ -1,4 +1,4 @@
-# LatticeCast
+# HomunCast
 
 Self-hosted Airtable-like table engine and unified backend. Flexible JSONB tables, customizable views (Table, Kanban, Timeline, Dashboard, Workflow), first-party SSO, and S3-compatible file storage. Project management and CRM are templates on the same engine, and any Svelte (or other) front end can be built on the same API.
 
@@ -13,13 +13,13 @@ Self-hosted Airtable-like table engine and unified backend. Flexible JSONB table
 | Airtable | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Jira | ✅ | ❌ (list) | ❌ | ✅ | Partial |
 | VS Code | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **LatticeCast** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **HomunCast** | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 - **Flexible Schema** — create columns from the ten supported types listed below; cell values are stored as JSONB
 - **Workspaces** — multi-user, with `read` / `write` / `owner` access levels enforced by PostgreSQL row-level security
-- **Views** — Table (spreadsheet), Kanban (drag-and-drop), Timeline/Gantt (date bars), Dashboard (LatticeQL charts, numbers, lists) and Workflow (node graph), all customizable
+- **Views** — Table (spreadsheet), Kanban (drag-and-drop), Timeline/Gantt (date bars), Dashboard (HomunQL charts, numbers, lists) and Workflow (node graph), all customizable
 - **PM Template** — Jira-like project management with epic/story/task/bug types, Sprint Board (Kanban) and Roadmap (Timeline) views; ticket key is `<type>-<row_id>` (e.g. `story-5`)
-- **CRM Template** — Pipeline Kanban plus a Sales Dashboard whose blocks are LatticeQL queries over the same rows
+- **CRM Template** — Pipeline Kanban plus a Sales Dashboard whose blocks are HomunQL queries over the same rows
 - **JSONB Indexing** — one PostgreSQL GIN over `row_data` supports containment queries across dynamic schemas; per-column B-tree indexes are created only on request (`POST /tables/{id}/columns/{column_id}/index`, date/datetime only) and listed with `GET /tables/{id}/indexes`
 - **Blob cells** — a `blob` column holds exactly one file (`file`, `image`, `text`, `table` kinds) in RustFS; PM tickets use a `text` blob for Markdown notes
 - **Import** — CSV/JSON import and templates in the table UI
@@ -52,13 +52,13 @@ A column has a storage type, and the client chooses how to read it. Each cell is
 | `blob` | Object metadata | one file in S3-compatible storage | None |
 
 The server stores `display` and `note` and never interprets them. Blob cells are written through their dedicated blob endpoints.
-`POST /tables` creates a table, with the `columns` you give it or none, in one transaction. Column order and options (a select's choices, `display`, `note`) change through `PATCH /tables/{id}/config`; a column's name and type through its own route. Adding a column never creates an index. One GIN over `row_data` serves containment queries. A per-column index is not a proven speed-up yet: LatticeQL and the grid's row query do not use it, and creating or dropping one blocks writes to the shared `rows` table while it runs.
+`POST /tables` creates a table, with the `columns` you give it or none, in one transaction. Column order and options (a select's choices, `display`, `note`) change through `PATCH /tables/{id}/config`; a column's name and type through its own route. Adding a column never creates an index. One GIN over `row_data` serves containment queries. A per-column index is not a proven speed-up yet: HomunQL and the grid's row query do not use it, and creating or dropping one blocks writes to the shared `rows` table while it runs.
 
 A column's type changes only when every stored value already fits it.
 
 ## Querying rows
 
-`GET /api/v1/rows` takes `table_ids` or `workspace_ids` (JSON arrays), or neither for every row you may read. `POST /api/v1/workspaces/{id}/lql` runs LatticeQL over one table or several:
+`GET /api/v1/rows` takes `table_ids` or `workspace_ids` (JSON arrays), or neither for every row you may read. `POST /api/v1/workspaces/{id}/lql` runs HomunQL over one table or several:
 
 ```
 table("tasks")                                     # one table
@@ -68,7 +68,7 @@ table((t)->{"status" in t.columns}) | filter((r)->{r.status == "todo"})
 
 A row query returns whole rows; `table_id` tells the tables apart. A limit or page size applies only when you give one.
 
-Upgrading is not finished until columns created before 0.94.0 are converted with `migration/convert_column_type.py`: until then LatticeQL omits them, and an old checkbox column shows as unchecked.
+Upgrading is not finished until columns created before 0.94.0 are converted with `migration/convert_column_type.py`: until then HomunQL omits them, and an old checkbox column shows as unchecked.
 
 ## Tech Stack
 
@@ -78,7 +78,7 @@ Upgrading is not finished until columns created before 0.94.0 are converted with
 | Backend | FastAPI, Python 3.12, Uvicorn |
 | Database | PostgreSQL 18, JSONB + composite GIN + RLS |
 | Cache | PostgreSQL UNLOGGED table (`private.cache`) |
-| Query language | LatticeQL (`.lattice-ql`) — compiles dashboard queries to PostgreSQL JSONB SQL |
+| Query language | HomunQL (`.homun-ql`) — compiles dashboard queries to PostgreSQL JSONB SQL |
 | Storage | RustFS (S3-compatible) — blob cells and per-user files |
 | Auth | LC-local JWT, password login, first-party SSO |
 
@@ -114,7 +114,7 @@ Browser URLs use names; backend requests always use the numeric `table_id`. If a
 
 ## Views and templates are the client's
 
-The server has tables, columns, rows, blobs, indexes and LatticeQL. It has no views and no templates: the web client is a sample of building them on those primitives.
+The server has tables, columns, rows, blobs, indexes and HomunQL. It has no views and no templates: the web client is a sample of building them on those primitives.
 
 - A view is a row of the workspace's `_config` table, an ordinary table with two `text` columns, `type` and `data` (JSON): `view` holds `{table_id, name, type, config}` and the row id is the view id; `view_orders` holds `{table_id, order, default_view, view_config}`. See `frontend/src/lib/backend/view_store.ts`.
 - A template (PM, CRM, Workflow) is a table created with its columns, followed by its view rows. See `frontend/src/lib/templates/`.
@@ -140,5 +140,5 @@ All views render the same JSONB data — just different presentations:
 | **Table** | Spreadsheet grid with sort/group/filter/search |
 | **Kanban** | Cards grouped by any select column, drag-and-drop |
 | **Timeline** | Horizontal date bars, configurable start/end/color/group |
-| **Dashboard** | Grafana-like blocks (`chart`, `number`, `list`); each block runs a LatticeQL query server-side under the caller's RLS |
+| **Dashboard** | Grafana-like blocks (`chart`, `number`, `list`); each block runs a HomunQL query server-side under the caller's RLS |
 | **Workflow** | Node graph over rows (name, type, nexts, position) |

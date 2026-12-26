@@ -50,7 +50,7 @@ class PasswordLoginRequest(BaseModel):
 
 
 class RefreshTokenRequest(BaseModel):
-    """Exchange one opaque Lattice Cast refresh token for a new pair."""
+    """Exchange one opaque Homun Cast refresh token for a new pair."""
 
     refresh_token: str = Field(..., min_length=32, max_length=512, description="Opaque refresh token")
 
@@ -139,7 +139,7 @@ async def password_login(
     login_session: AsyncSession = Depends(get_login_session),
 ) -> TokenResponse:
     """Username+password login. Resolves the user by user_name or email and
-    returns a locally signed Lattice Cast access JWT
+    returns a locally signed Homun Cast access JWT
     as the access token.
 
     The account's gdpr.user_password row decides how it logs in: with a

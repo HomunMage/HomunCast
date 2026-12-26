@@ -8,7 +8,7 @@ from services.lc_auth import LOCAL_ALGORITHM
 
 
 def verify_local_token(token: str) -> dict:
-    """Verify a locally signed Lattice Cast access JWT."""
+    """Verify a locally signed Homun Cast access JWT."""
     return jwt.decode(token, settings.jwt_secret_key, algorithms=[LOCAL_ALGORITHM])
 
 

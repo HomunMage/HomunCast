@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from config.lattice_ql import invalidate_schema_cache
+from config.homun_ql import invalidate_schema_cache
 from middleware.auth import get_current_user, get_rls_session
 from models.table import ColumnCreate, ColumnUpdate
 from models.user import User
@@ -121,7 +121,7 @@ async def delete_column(
 # dropped), and `blob` cells are stored files.
 #
 # Known gaps, do not present these indexes as a speed-up yet:
-# - No query path uses them. LatticeQL compares through a different expression
+# - No query path uses them. HomunQL compares through a different expression
 #   and finds table_id by subquery, so the partial index never applies;
 #   query_rows filters by containment and sorts by row columns only.
 # - CREATE / DROP INDEX here is not CONCURRENTLY: it blocks writes to the

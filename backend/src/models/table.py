@@ -37,7 +37,7 @@ class ColumnUpdate(SQLModel):
 
 class Table(SQLModel, table=True):
     """Table identity — table_id is the database-assigned identity, table_name the
-    name humans and LatticeQL use."""
+    name humans and HomunQL use."""
 
     __tablename__ = "tables"
 

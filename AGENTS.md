@@ -28,8 +28,8 @@ login with "lattice" user to use .browser snapshot
 
 see `llm.e2e.md` (snapshot section) and Skill(developing/debug-frontend)
 
-## About LatticeCast
+## About HomunCast
 
-lattice-cast is airtable-like table system at layer-1. and layer-2 is project management system or CRM.
+homun-cast is airtable-like table system at layer-1. and layer-2 is project management system or CRM.
 
 pm sys and crm use shared airtable-like base.

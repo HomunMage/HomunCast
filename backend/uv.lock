@@ -716,15 +716,15 @@ wheels = [
 ]
 
 [[package]]
-name = "lattice-cast-backend"
-version = "0.96.1"
+name = "homun-cast-backend"
+version = "0.100.0"
 source = { virtual = "." }
 dependencies = [
     { name = "aioboto3" },
     { name = "asyncpg" },
     { name = "fastapi" },
     { name = "httpx" },
-    { name = "lattice-ql" },
+    { name = "homun-ql" },
     { name = "prometheus-client" },
     { name = "pwdlib", extra = ["bcrypt"] },
     { name = "pydantic", extra = ["email"] },
@@ -749,7 +749,7 @@ requires-dist = [
     { name = "asyncpg" },
     { name = "fastapi" },
     { name = "httpx" },
-    { name = "lattice-ql", git = "https://github.com/latticeCast/LatticeQL?rev=0.7.0" },
+    { name = "homun-ql", git = "https://github.com/HomunMage/HomunQL?rev=0.7.1" },
     { name = "prometheus-client" },
     { name = "pwdlib", extras = ["bcrypt"] },
     { name = "pydantic", extras = ["email"] },
@@ -766,9 +766,9 @@ requires-dist = [
 provides-extras = ["dev"]
 
 [[package]]
-name = "lattice-ql"
+name = "homun-ql"
 version = "0.7.0"
-source = { git = "https://github.com/latticeCast/LatticeQL?rev=0.7.0#8153e8872289bbabbed3093aad0f9828fa15c8a6" }
+source = { git = "https://github.com/HomunMage/HomunQL?rev=0.7.1#6688da4ed9ec1c6b7c043754bcb48e9089641c03" }
 
 [[package]]
 name = "multidict"

@@ -1,4 +1,4 @@
-"""Lattice Cast's first-party OAuth-style SSO issuer.
+"""Homun Cast's first-party OAuth-style SSO issuer.
 
 Only registered first-party clients may use these endpoints. Browser flows use
 authorization-code + PKCE. Native App handoffs are for registered *public*
@@ -182,7 +182,7 @@ async def authorize(
     """Issue a PKCE-bound code using the caller's central browser session."""
     await _registered_client(session, client_id, redirect_uri)
     if not sso_session:
-        raise HTTPException(status_code=401, detail="Lattice Cast SSO login required")
+        raise HTTPException(status_code=401, detail="Homun Cast SSO login required")
     result = await session.execute(
         text(
             "UPDATE private.sso_sessions SET last_seen_at = :now "
@@ -194,7 +194,7 @@ async def authorize(
     user_id = result.scalar_one_or_none()
     if not user_id:
         await session.rollback()
-        raise HTTPException(status_code=401, detail="Lattice Cast SSO session expired")
+        raise HTTPException(status_code=401, detail="Homun Cast SSO session expired")
     code = await _issue_code(
         session,
         user_id=user_id,
@@ -212,7 +212,7 @@ async def handoff(
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_login_session),
 ) -> HandoffResponse:
-    """App bearer token → Lattice Cast launch URL for a public static client."""
+    """App bearer token → Homun Cast launch URL for a public static client."""
     client = await _default_client(session, request.client_id)
     if client["client_kind"] != "public":
         raise HTTPException(status_code=400, detail="Native handoff requires a public client")
@@ -291,7 +291,7 @@ async def browser_token(
 
 @router.post("/token", response_model=TokenResponse)
 async def token(request: TokenRequest, session: AsyncSession = Depends(get_login_session)) -> TokenResponse:
-    """Atomically consume one code and issue the existing Lattice Cast JWT format."""
+    """Atomically consume one code and issue the existing Homun Cast JWT format."""
     client = await _registered_client(session, request.client_id, request.redirect_uri)
     if client["client_kind"] == "public":
         if not request.code_verifier:

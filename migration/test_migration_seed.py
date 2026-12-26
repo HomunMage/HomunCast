@@ -22,7 +22,7 @@ def verify(psql_fn) -> list[str]:
         f"WHERE u.user_id = '{_ANNOUNCEMENT_USER_ID}'::uuid;"
     ).strip()
     expected_identity = (
-        f"{_ANNOUNCEMENT_USER_ID}|announcement@latticecast.local|"
+        f"{_ANNOUNCEMENT_USER_ID}|announcement@homuncast.local|"
         f"announcement|{_ANNOUNCEMENT_WORKSPACE_ID}|announcement"
     )
     if identity != expected_identity:

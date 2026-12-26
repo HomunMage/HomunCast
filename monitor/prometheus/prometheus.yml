@@ -15,7 +15,7 @@ scrape_configs:
   # One uvicorn worker per container, metrics on a dedicated port (never routed via nginx).
   # With several backend containers, use dns_sd_configs / service discovery so each is scraped.
   # Keep route templates as labels; never workspace_id / user_id / raw URLs.
-  - job_name: lattice-cast-backend
+  - job_name: homun-cast-backend
     metrics_path: /metrics
     static_configs:
       - targets: ["backend:9250"]

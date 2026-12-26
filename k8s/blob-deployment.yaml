@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: blob-deployment
-  namespace: lattice-cast
+  namespace: homun-cast
 spec:
   replicas: 1
   selector:
@@ -51,5 +51,5 @@ spec:
       volumes:
       - name: blob-data
         hostPath:
-          path: /home/posetmage/HDD/Download/Github/LatticeMage/LatticeCast/.blob/
+          path: /home/posetmage/HDD/Download/Github/HomunMage/HomunCast/.blob/
           type: DirectoryOrCreate

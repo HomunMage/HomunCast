@@ -5,7 +5,7 @@
 
 import { writable } from 'svelte/store';
 
-/** A row returned by the announcement LatticeQL query. */
+/** A row returned by the announcement HomunQL query. */
 export type Announcement = Record<string, unknown>;
 
 export const announcements = writable<Announcement[]>([]);

@@ -1,7 +1,7 @@
 [submodule "agent-skills"]
 	path = .agent-skills
-	url = ../agent-skills
+	url = ../.agent-skills
 
-[submodule ".lattice-ql"]
-	path = .lattice-ql
-	url = ../LatticeQL
+[submodule ".homun-ql"]
+	path = .homun-ql
+	url = ../HomunQL

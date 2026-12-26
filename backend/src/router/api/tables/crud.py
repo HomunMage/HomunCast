@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from config.lattice_ql import invalidate_schema_cache
+from config.homun_ql import invalidate_schema_cache
 from middleware.auth import get_current_user, get_rls_session
 from models.table import TableCreate, TableResponse, TableUpdate
 from models.user import User

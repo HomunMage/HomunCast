@@ -4,8 +4,8 @@ import re
 from typing import Any
 from uuid import UUID
 
-from lattice_ql import compile as _compile
-from lattice_ql.error import LatticeQLError
+from homun_ql import compile as _compile
+from homun_ql.error import HomunQLError
 
 from config.pg_cache import cache_delete, cache_get, cache_set
 from repository.table import TableRepository
@@ -13,12 +13,12 @@ from repository.table_schema import TableSchemaRepository
 
 _SCHEMA_TTL = 60  # seconds
 
-# LatticeCast's storage types and LatticeQL's storage kinds line up one to one,
-# except that LatticeQL calls a stored file `doc`. An unknown kind fails schema
+# HomunCast's storage types and HomunQL's storage kinds line up one to one,
+# except that HomunQL calls a stored file `doc`. An unknown kind fails schema
 # validation for the WHOLE workspace, so a type with no counterpart is omitted
 # rather than passed through.
 #
-# How a column is read (date, link, checkbox, select) never reaches LatticeQL:
+# How a column is read (date, link, checkbox, select) never reaches HomunQL:
 # options.display belongs to the client. A query that wants to treat an int as
 # a time says so itself, with bucket().
 _LQL_KIND_BY_COLUMN_TYPE: dict[str, str] = {
@@ -30,7 +30,7 @@ _LQL_KIND_BY_COLUMN_TYPE: dict[str, str] = {
 
 
 async def _build_schema(workspace_id: str, session: Any) -> dict[str, Any]:
-    """Build the LatticeQL workspace schema from each table's __schema__ row."""
+    """Build the HomunQL workspace schema from each table's __schema__ row."""
     table_repo = TableRepository(session)
     schema_repo = TableSchemaRepository(session)
     tables = await table_repo.list_by_workspace(UUID(workspace_id))
@@ -80,14 +80,14 @@ async def invalidate_schema_cache(workspace_id: str) -> None:
         pass
 
 
-# LatticeQL binds nothing of its own: the table name from the query is inlined
+# HomunQL binds nothing of its own: the table name from the query is inlined
 # as a literal and the host supplies :workspace_id, which the compiler emits as
 # CAST(:workspace_id AS uuid) so the workspace claim is a bound value, never
 # text. Any $N left in the text comes from an unsupported `$param` reference,
 # so fail here rather than hand PostgreSQL a query it cannot execute. An
 # unbound placeholder used to reach the database and come back as 'there is no
 # parameter $1' -- a 500 that reads like a server fault for what is really an
-# unsupported query. Supporting parameters needs LatticeQL to expose the names
+# unsupported query. Supporting parameters needs HomunQL to expose the names
 # behind them; reproducing its numbering on this side would couple us to its
 # internals.
 _UNBOUND_PARAM = re.compile(r"\$([1-9]\d*)")
@@ -97,7 +97,7 @@ async def compile_lql(lql: str, workspace_id: str, session: Any) -> tuple[str, d
     schema = await get_schema(workspace_id, session)
     try:
         compiled = _compile(lql, schema)
-    except LatticeQLError as e:
+    except HomunQLError as e:
         raise ValueError(str(e)) from e
 
     leftover = sorted({int(n) for n in _UNBOUND_PARAM.findall(compiled.sql)})

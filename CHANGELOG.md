@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.100.0 — 2026-12-26
+
+- **Breaking:** LatticeCast is now **Homun Cast** (repository `HomunMage/HomunCast`) and LatticeQL is
+  now **HomunQL** (`HomunMage/HomunQL`, pinned at 0.7.1; import `homun_ql`, submodule `.homun-ql`).
+  Docker Compose service, project and container names change from `lattice-cast` to `homun-cast`;
+  the dev stack comes up under a new Compose project name.
+- The `lattice` admin account name, the database schema and the migrations are unchanged.
+- `.agent-skills` points at `HomunMage/.agent-skills`.
+
 ## 0.96.1 — 2026-12-01
 
 - **Breaking:** `col_order` in `PATCH /tables/{id}/config` must list every column exactly once;

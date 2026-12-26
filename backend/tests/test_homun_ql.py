@@ -1,5 +1,5 @@
 """
-Tests for config/lattice_ql.py — schema cache + compile helper.
+Tests for config/homun_ql.py — schema cache + compile helper.
 
 Unit test:    mock the PG cache + table schema reads; assert the backend binds
               its authorised workspace to compiler output.
@@ -7,7 +7,7 @@ Execution against a real database is covered by e2e (e2e/tables/test_lql_*.py).
 
 Run inside Docker:
     docker compose exec -T backend sh -lc \
-      'cd /app && PYTHONPATH=/app/src .venv/bin/python -m pytest tests/test_lattice_ql.py -v'
+      'cd /app && PYTHONPATH=/app/src .venv/bin/python -m pytest tests/test_homun_ql.py -v'
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from config.lattice_ql import compile_lql, invalidate_schema_cache
+from config.homun_ql import compile_lql, invalidate_schema_cache
 
 # ---------------------------------------------------------------------------
 # Unit tests (no live services required)
@@ -49,10 +49,10 @@ class TestCompileLql:
             session_mock = MagicMock()
 
             with (
-                patch("config.lattice_ql.cache_get", AsyncMock(return_value=None)),
-                patch("config.lattice_ql.cache_set", AsyncMock()),
-                patch("config.lattice_ql.TableRepository") as MockRepo,
-                patch("config.lattice_ql.TableSchemaRepository") as MockSchemaRepo,
+                patch("config.homun_ql.cache_get", AsyncMock(return_value=None)),
+                patch("config.homun_ql.cache_set", AsyncMock()),
+                patch("config.homun_ql.TableRepository") as MockRepo,
+                patch("config.homun_ql.TableSchemaRepository") as MockSchemaRepo,
             ):
                 instance = MockRepo.return_value
                 instance.list_by_workspace = AsyncMock(return_value=[fake_table])
@@ -91,9 +91,9 @@ class TestCompileLql:
             session_mock = MagicMock()
 
             with (
-                patch("config.lattice_ql.cache_get", AsyncMock(return_value=cached_schema)),
-                patch("config.lattice_ql.cache_set", AsyncMock()),
-                patch("config.lattice_ql.TableRepository") as MockRepo,
+                patch("config.homun_ql.cache_get", AsyncMock(return_value=cached_schema)),
+                patch("config.homun_ql.cache_set", AsyncMock()),
+                patch("config.homun_ql.TableRepository") as MockRepo,
             ):
                 instance = MockRepo.return_value
                 instance.list_by_workspace = AsyncMock(return_value=[])
@@ -114,14 +114,14 @@ class TestCompileLql:
         _run(_run_test())
 
     def test_compile_lql_raises_value_error_on_bad_lql(self):
-        """LatticeQLError is converted to ValueError with kind:message."""
+        """HomunQLError is converted to ValueError with kind:message."""
 
         async def _run_test():
             cached_schema = {"Tasks": {"columns": {}}}
 
             session_mock = MagicMock()
 
-            with patch("config.lattice_ql.cache_get", AsyncMock(return_value=cached_schema)):
+            with patch("config.homun_ql.cache_get", AsyncMock(return_value=cached_schema)):
                 with pytest.raises(ValueError):
                     await compile_lql("this is not valid lql !!!!", "ws-id", session_mock)
 
@@ -131,7 +131,7 @@ class TestCompileLql:
         """invalidate_schema_cache deletes the correct cache key."""
 
         async def _run_test():
-            with patch("config.lattice_ql.cache_delete", AsyncMock()) as cache_delete_mock:
+            with patch("config.homun_ql.cache_delete", AsyncMock()) as cache_delete_mock:
                 await invalidate_schema_cache("my-workspace-id")
 
             cache_delete_mock.assert_called_once_with("lql:schema:my-workspace-id")

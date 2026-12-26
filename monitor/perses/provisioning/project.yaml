@@ -1,6 +1,6 @@
 kind: Project
 metadata:
-  name: lattice-cast
+  name: homun-cast
 spec:
   display:
-    name: LatticeCast
+    name: HomunCast

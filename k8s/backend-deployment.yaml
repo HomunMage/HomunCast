@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: backend-deployment
-  namespace: lattice-cast
+  namespace: homun-cast
 spec:
   replicas: 1
   selector:
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: 127.0.0.1:7000/lattice-cast-backend:latest
+          image: 127.0.0.1:7000/homun-cast-backend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 5000

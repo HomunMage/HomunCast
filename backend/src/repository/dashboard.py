@@ -4,7 +4,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-# How LatticeQL writes its one parameter.
+# How HomunQL writes its one parameter.
 _WORKSPACE = "CAST(:workspace_id AS uuid)"
 
 
@@ -15,7 +15,7 @@ class DashboardRepository:
         sql: str,
         params: dict[str, Any],
     ) -> list[dict[str, Any]]:
-        """Execute a pre-compiled LatticeQL query and return rows as dicts.
+        """Execute a pre-compiled HomunQL query and return rows as dicts.
 
         The SQL carries the caller's values as literals (``{"qty":2}``,
         ``'10:30'``), so it goes to the driver unparsed: SQLAlchemy's text()

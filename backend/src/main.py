@@ -77,7 +77,7 @@ async def lifespan(app: FastAPI):
 # --------------------------------------------------
 
 app = FastAPI(
-    title="Lattice Cast API",
+    title="Homun Cast API",
     docs_url="/api/v1/docs",
     redoc_url="/api/v1/redoc",
     openapi_url="/api/v1/openapi.json",
@@ -106,8 +106,8 @@ Use the **rows** tag for the exact upload, download, and delete contracts. Every
     """,
     version=__version__,
     contact={
-        "name": "Lattice Cast Team",
-        "url": "https://lattice-cast.posetmage.com",
+        "name": "Homun Cast Team",
+        "url": "https://homun-cast.posetmage.com",
     },
     license_info={
         "name": "MIT",

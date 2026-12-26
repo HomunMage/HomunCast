@@ -16,15 +16,15 @@ def test_secrets_are_hashed_before_storage():
 
 
 def test_redirect_preserves_existing_query_and_never_preserves_fragment():
-    uri = "https://consumer.example/auth/lattice-cast/callback?return_to=%2Fhome#ignored"
+    uri = "https://consumer.example/auth/homun-cast/callback?return_to=%2Fhome#ignored"
     assert _redirect_with_code(uri, "one-time-code", "opaque-state") == (
-        "https://consumer.example/auth/lattice-cast/callback?return_to=%2Fhome"
+        "https://consumer.example/auth/homun-cast/callback?return_to=%2Fhome"
         "&code=one-time-code&state=opaque-state"
     )
 
 
 def test_client_redirect_uri_requires_an_absolute_fragment_free_uri():
-    assert _valid_redirect_uri("https://consumer.example/auth/lattice-cast/callback")
+    assert _valid_redirect_uri("https://consumer.example/auth/homun-cast/callback")
     assert not _valid_redirect_uri("/sso/callback")
     assert not _valid_redirect_uri("tappi://auth/callback")
-    assert not _valid_redirect_uri("https://consumer.example/auth/lattice-cast/callback#code")
+    assert not _valid_redirect_uri("https://consumer.example/auth/homun-cast/callback#code")

@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: db-deployment
-  namespace: lattice-cast
+  namespace: homun-cast
 spec:
   replicas: 1
   selector:
@@ -42,5 +42,5 @@ spec:
       volumes:
       - name: pg-data
         hostPath:
-          path: /home/posetmage/HDD/Download/Github/LatticeMage/LatticeCast/.pg/
+          path: /home/posetmage/HDD/Download/Github/HomunMage/HomunCast/.pg/
           type: DirectoryOrCreate

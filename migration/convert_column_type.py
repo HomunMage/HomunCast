@@ -275,7 +275,7 @@ def cmd_convert(args) -> int:
                     params,
                 )
                 print(f"rewrote {cur.rowcount} cell(s) into {target} form")
-            # LatticeQL caches the workspace schema; it still names the old type.
+            # HomunQL caches the workspace schema; it still names the old type.
             cur.execute("DELETE FROM private.cache WHERE cache_key = %s", (f"lql:schema:{workspace_id}",))
 
         if args.apply:

@@ -3,7 +3,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: backend-service
-  namespace: lattice-cast
+  namespace: homun-cast
 spec:
   selector:
     app: backend

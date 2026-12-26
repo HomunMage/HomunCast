@@ -1,4 +1,4 @@
-"""Issue Lattice Cast credentials shared by password login and first-party SSO.
+"""Issue Homun Cast credentials shared by password login and first-party SSO.
 
 This module is the sole issuer for locally signed access JWTs, central browser
 sessions, and rotating refresh-token families. Verification remains in
@@ -33,7 +33,7 @@ def hash_refresh_token(refresh_token: str) -> str:
 
 
 def create_lc_access_token(user_id: str, *, expires_minutes: int | None = None) -> tuple[str, int]:
-    """Issue a locally signed Lattice Cast access JWT.
+    """Issue a locally signed Homun Cast access JWT.
 
     Password login and first-party SSO issue this exact token format, so every
     existing authenticated API route accepts either flow without translation.
@@ -67,7 +67,7 @@ async def create_browser_session(session: AsyncSession, user_id: UUID, auth_meth
 
 
 def set_browser_session_cookie(response: Response, raw_token: str, max_age: int) -> None:
-    """Attach the central Lattice Cast SSO browser-session cookie."""
+    """Attach the central Homun Cast SSO browser-session cookie."""
     response.set_cookie(
         key=COOKIE_NAME,
         value=raw_token,
@@ -87,7 +87,7 @@ async def issue_refresh_token(
     session_id: UUID | None = None,
     commit: bool = True,
 ) -> str:
-    """Persist and return one opaque, rotating Lattice Cast refresh token."""
+    """Persist and return one opaque, rotating Homun Cast refresh token."""
     refresh_token = secrets.token_urlsafe(48)
     now = _utc_now()
     await session.execute(

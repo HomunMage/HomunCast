@@ -35,7 +35,7 @@ async def create_announcement(
     session: AsyncSession = Depends(get_rls_session),
     login: AsyncSession = Depends(get_login_session),
 ) -> dict[str, int]:
-    """Create one announcement row in the fixed lattice-cast announcement table.
+    """Create one announcement row in the fixed homun-cast announcement table.
 
     The caller's grant on the announcement workspace is materialized first.
     Without it RLS hides the table from this session entirely, so the schema
