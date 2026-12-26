@@ -8,12 +8,14 @@ dont use `/plan`. Use Skill(agent/agentic-hive)
 
 always working in ./.tmp/ don't /tmp/
 
-always working in tmux session lc-working that we can do pair programming ex: docker compose
+always working in tmux session hc-working that we can do pair programming ex: docker compose
+(create if not exist)
 
 always working in docker dont run scripts in host
 
-All `git commit` commands MUST run inside a tmux session. Never commit from a
-direct shell.
+verify at local before push
+
+All `git commit` commands MUST run inside a tmux session. Never commit from a direct shell.
 
 if touch migration sql, ALWAYS need load skill sql
 

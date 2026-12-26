@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.101.0 — 2026-12-26
+
+- Homun Cast is a new project under a new name, so its migration history can start fresh. That is why
+  the migration SQL could be compressed.
+- **Breaking:** the 89 migrations (V1–V90) are replaced by a 19-file baseline (V1–V19) that builds the
+  same schema. A database already at V90 is refused by the migration runner until its
+  `private.schema_migrations` rows are rewritten to the new files.
+
 ## 0.100.1 — 2026-12-26
 
 - Fix the migration test after the rename: the seeded announcement owner stays
