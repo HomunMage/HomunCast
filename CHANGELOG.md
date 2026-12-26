@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.100.1 — 2026-12-26
+
+- Fix the migration test after the rename: the seeded announcement owner stays
+  `announcement@latticecast.local`, because migrations V36 and V70 are unchanged.
+
 ## 0.100.0 — 2026-12-26
 
 - **Breaking:** LatticeCast is now **Homun Cast** (repository `HomunMage/HomunCast`) and LatticeQL is
