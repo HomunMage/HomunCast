@@ -37,7 +37,7 @@
 						<span
 							class="rounded-full border border-green-200 bg-green-100 px-3 py-1 text-sm font-semibold text-green-800"
 						>
-							LC local
+							HC local
 						</span>
 					{/if}
 				</div>

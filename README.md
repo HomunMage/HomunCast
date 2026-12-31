@@ -23,7 +23,7 @@ Self-hosted Airtable-like table engine and unified backend. Flexible JSONB table
 - **JSONB Indexing** — one PostgreSQL GIN over `row_data` supports containment queries across dynamic schemas; per-column B-tree indexes are created only on request (`POST /tables/{id}/columns/{column_id}/index`, date/datetime only) and listed with `GET /tables/{id}/indexes`
 - **Blob cells** — a `blob` column holds exactly one file (`file`, `image`, `text`, `table` kinds) in RustFS; PM tickets use a `text` blob for Markdown notes
 - **Import** — CSV/JSON import and templates in the table UI
-- **Authentication** — LC-local HS256 JWTs, password login with rotating refresh tokens, and a first-party SSO issuer (authorization code + PKCE, native handoff) so static front ends need no auth backend
+- **Authentication** — HC-local HS256 JWTs, password login with rotating refresh tokens, and a first-party SSO issuer (authorization code + PKCE, native handoff) so static front ends need no auth backend
 - **Unified backend** — one generic workspace/table API; different front-end apps differ only in schema and view configuration
 
 ## Data Model
@@ -80,7 +80,7 @@ Upgrading is not finished until columns created before 0.94.0 are converted with
 | Cache | PostgreSQL UNLOGGED table (`private.cache`) |
 | Query language | HomunQL (`.homun-ql`) — compiles dashboard queries to PostgreSQL JSONB SQL |
 | Storage | RustFS (S3-compatible) — blob cells and per-user files |
-| Auth | LC-local JWT, password login, first-party SSO |
+| Auth | HC-local JWT, password login, first-party SSO |
 
 ## Quick Start
 
@@ -124,9 +124,9 @@ The server has tables, columns, rows, blobs, indexes and HomunQL. It has no view
 Upgrading to 0.95.0 drops `public.table_views`. **Export before upgrading**, import after:
 
 ```bash
-LC_URL=https://host LC_TOKEN=... bash scripts/export_views.sh views.json   # still on 0.94.x
+HC_URL=https://host HC_TOKEN=... bash scripts/export_views.sh views.json   # still on 0.94.x
 # upgrade and run the migrations
-LC_URL=https://host LC_TOKEN=... bash scripts/import_views.sh views.json
+HC_URL=https://host HC_TOKEN=... bash scripts/import_views.sh views.json
 ```
 
 Each run covers the workspaces its token can reach.

@@ -29,7 +29,7 @@ export interface MeResponse {
 }
 
 /**
- * Username + password login; the backend issues an LC-local access JWT.
+ * Username + password login; the backend issues an HC-local access JWT.
  */
 export async function login(user_name: string, password: string): Promise<TokenResponse> {
 	return requestJson<TokenResponse>('/login/password', {

@@ -18,7 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from config.settings import settings
 
 LOCAL_ALGORITHM = "HS256"
-COOKIE_NAME = "lc_sso_session"
+COOKIE_NAME = "hc_sso_session"
 SESSION_TTL = timedelta(days=30)
 
 
@@ -32,7 +32,7 @@ def hash_refresh_token(refresh_token: str) -> str:
     return hashlib.sha256(refresh_token.encode("utf-8")).hexdigest()
 
 
-def create_lc_access_token(user_id: str, *, expires_minutes: int | None = None) -> tuple[str, int]:
+def create_hc_access_token(user_id: str, *, expires_minutes: int | None = None) -> tuple[str, int]:
     """Issue a locally signed Homun Cast access JWT.
 
     Password login and first-party SSO issue this exact token format, so every

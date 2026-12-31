@@ -113,7 +113,7 @@ Use the **rows** tag for the exact upload, download, and delete contracts. Every
         "name": "MIT",
     },
     openapi_tags=[
-        {"name": "auth", "description": "LC-local JWT authentication and password login"},
+        {"name": "auth", "description": "HC-local JWT authentication and password login"},
         {"name": "workspaces", "description": "Workspace lifecycle and RLS-backed member access."},
         {"name": "tables", "description": "Generic table, column and schema operations."},
         {

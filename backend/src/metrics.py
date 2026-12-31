@@ -22,22 +22,22 @@ import core.db as core_db
 LATENCY_BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30)
 
 HTTP_REQUEST_SECONDS = Histogram(
-    "lc_http_request_duration_seconds",
+    "hc_http_request_duration_seconds",
     "API request duration by route template.",
     ("method", "route", "status_class"),
     buckets=LATENCY_BUCKETS,
 )
-HTTP_IN_FLIGHT = Gauge("lc_http_requests_in_flight", "API requests currently being handled.")
+HTTP_IN_FLIGHT = Gauge("hc_http_requests_in_flight", "API requests currently being handled.")
 DB_POOL_CONNECTIONS = Gauge(
-    "lc_db_pool_connections",
+    "hc_db_pool_connections",
     "SQLAlchemy pool connections by engine and state (checked_out, checked_in, overflow).",
     ("engine", "state"),
 )
-DB_POOL_SIZE = Gauge("lc_db_pool_size", "Configured SQLAlchemy pool_size per engine.", ("engine",))
+DB_POOL_SIZE = Gauge("hc_db_pool_size", "Configured SQLAlchemy pool_size per engine.", ("engine",))
 
 
 EVENT_LOOP_LAG_SECONDS = Histogram(
-    "lc_event_loop_lag_seconds",
+    "hc_event_loop_lag_seconds",
     "How late the event loop wakes a timer; blocking calls on the loop show up here.",
     buckets=(0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5),
 )

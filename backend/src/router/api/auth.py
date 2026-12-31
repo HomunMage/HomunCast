@@ -17,9 +17,9 @@ from middleware.auth import get_current_user, get_rls_session
 from models.user import User, UserPassword
 from models.user import UserInfo as UserInfoModel
 from repository.user import UserRepository, resolve_user_by_email
-from services.lc_auth import (
+from services.hc_auth import (
     create_browser_session,
-    create_lc_access_token,
+    create_hc_access_token,
     hash_refresh_token,
     issue_refresh_token,
     set_browser_session_cookie,
@@ -62,18 +62,18 @@ class RefreshLogoutRequest(BaseModel):
 
 
 class UserInfo(BaseModel):
-    """LC user information"""
+    """HC user information"""
 
-    sub: str = Field(..., description="LC user identifier")
+    sub: str = Field(..., description="HC user identifier")
     email: str = Field(..., description="User email or handle")
     name: str | None = Field(default=None, description="Full name")
     picture: str | None = Field(default=None, description="Profile picture URL")
 
 
 class TokenResponse(BaseModel):
-    """Locally issued LC credentials"""
+    """Locally issued HC credentials"""
 
-    access_token: str = Field(..., description="LC-local access JWT")
+    access_token: str = Field(..., description="HC-local access JWT")
     refresh_token: str | None = Field(default=None, description="Refresh token, when the login flow supports rotation")
     id_token: str | None = Field(default=None, description="OpenID Connect ID token")
     expires_in: int | None = Field(default=None, description="Token expiration in seconds")
@@ -84,11 +84,11 @@ class MeResponse(BaseModel):
     """Current user information response"""
 
     user_id: UUID = Field(..., description="User UUID in this system")
-    sub: str | None = Field(default=None, description="LC subject identifier")
+    sub: str | None = Field(default=None, description="HC subject identifier")
     email: str = Field(..., description="User email address")
     name: str | None = Field(default=None, description="Display name")
     picture: str | None = Field(default=None, description="Profile picture URL")
-    provider: Literal["none"] = Field(..., description="LC-local authentication (none means no external provider)")
+    provider: Literal["none"] = Field(..., description="HC-local authentication (none means no external provider)")
     role: str | None = Field(default=None, description="User role in the system")
     user_name: str | None = Field(default=None, description="URL-safe user name")
     config: dict[str, Any] = Field(
@@ -105,7 +105,7 @@ def _utc_now() -> datetime:
 def _token_response(
     user_id: UUID, info: UserInfoModel | None, fallback_email: str, refresh_token: str
 ) -> TokenResponse:
-    access_token, expires_in = create_lc_access_token(str(user_id))
+    access_token, expires_in = create_hc_access_token(str(user_id))
     return TokenResponse(
         access_token=access_token,
         refresh_token=refresh_token,

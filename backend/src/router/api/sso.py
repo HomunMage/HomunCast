@@ -27,7 +27,7 @@ from config.settings import settings
 from core.db import get_login_session
 from middleware.auth import get_current_user
 from models.user import User
-from services.lc_auth import COOKIE_NAME, create_lc_access_token
+from services.hc_auth import COOKIE_NAME, create_hc_access_token
 from util.security import verify_password_async
 
 router = APIRouter(prefix="/sso", tags=["sso"])
@@ -285,7 +285,7 @@ async def browser_token(
         await session.rollback()
         raise HTTPException(status_code=400, detail="Invalid, expired, or already-used browser ticket")
     await session.commit()
-    access_token, expires_in = create_lc_access_token(str(ticket["user_id"]), expires_minutes=5)
+    access_token, expires_in = create_hc_access_token(str(ticket["user_id"]), expires_minutes=5)
     return TokenResponse(access_token=access_token, expires_in=expires_in, user_id=ticket["user_id"])
 
 
@@ -326,7 +326,7 @@ async def token(request: TokenRequest, session: AsyncSession = Depends(get_login
         await session.rollback()
         raise HTTPException(status_code=400, detail="Public-client code is not PKCE bound")
     await session.commit()
-    access_token, expires_in = create_lc_access_token(str(code["user_id"]))
+    access_token, expires_in = create_hc_access_token(str(code["user_id"]))
     return TokenResponse(access_token=access_token, expires_in=expires_in, user_id=code["user_id"])
 
 

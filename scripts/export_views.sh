@@ -2,17 +2,17 @@
 # Copy every table's views out of a HomunCast that still has the view API
 # (0.94.x). RUN THIS BEFORE UPGRADING: V86 drops public.table_views.
 #
-#   LC_URL=https://host LC_TOKEN=... bash scripts/export_views.sh views.json
+#   HC_URL=https://host HC_TOKEN=... bash scripts/export_views.sh views.json
 #
-# Exports what the token can read. Needs curl and jq. Writes nothing to LC.
+# Exports what the token can read. Needs curl and jq. Writes nothing to HC.
 set -euo pipefail
 
-: "${LC_URL:?set LC_URL, e.g. http://localhost:13491}"
-: "${LC_TOKEN:?set LC_TOKEN to an access token}"
+: "${HC_URL:?set HC_URL, e.g. http://localhost:13491}"
+: "${HC_TOKEN:?set HC_TOKEN to an access token}"
 out="${1:?usage: export_views.sh <output.json>}"
 
 get() {
-    curl --fail-with-body -sS -H "Authorization: Bearer $LC_TOKEN" "$LC_URL/api/v1$1"
+    curl --fail-with-body -sS -H "Authorization: Bearer $HC_TOKEN" "$HC_URL/api/v1$1"
 }
 
 tables="$(get /tables)"

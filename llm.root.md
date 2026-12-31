@@ -15,7 +15,7 @@ Browser -> nginx -> SvelteKit | FastAPI -> PostgreSQL (RLS) + S3-compatible stor
 - Blob cells are storage-backed metadata, mutated only by the addressed blob routes/functions.
 - API: `backend/src/router/api/`; DB: `migration/V*.sql`; runtime: `docker-compose.yml`; exact contracts: models/OpenAPI.
 
-LC is a unified backend: different front-end apps need only their own schemas and views on the same API, SSO, and storage.
+HC is a unified backend: different front-end apps need only their own schemas and views on the same API, SSO, and storage.
 
 ## Guides
 

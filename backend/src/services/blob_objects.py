@@ -47,7 +47,7 @@ async def cleanup_once() -> int:
         await session.commit()
         for key in keys:
             try:
-                await session.execute(text("SELECT set_config('application_name', 'lc_blob_cleanup', true)"))
+                await session.execute(text("SELECT set_config('application_name', 'hc_blob_cleanup', true)"))
                 claimed = await session.execute(
                     text("""
                         SELECT 1 FROM private.blob_cleanup_queue

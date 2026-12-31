@@ -77,14 +77,14 @@ services:
         condition: service_healthy
     networks:
       - default
-      - lc-network
+      - hc-network
 
   db:
     image: postgres:18
     command: >
       postgres
       -c logging_collector=on
-      -c log_directory=/var/log/postgresql
+      -c log_directory=log
       -c log_filename=postgresql.log
       -c log_statement=all
       -c log_connections=on
@@ -103,7 +103,7 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - lc-network
+      - hc-network
 
   # See Skill(developing/db-sql) for migration commands (lint/test/apply/hash).
   migration:
@@ -117,7 +117,7 @@ services:
       POSTGRES_PASSWORD: dba_pws
       POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD}
       POSTGRES_MGR_PASSWORD: ${POSTGRES_MGR_PASSWORD}
-      TEST_NETWORK: ${COMPOSE_PROJECT_NAME:-homun-cast}_lc-network
+      TEST_NETWORK: ${COMPOSE_PROJECT_NAME:-homun-cast}_hc-network
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./migration:/jetbase
@@ -126,7 +126,7 @@ services:
       db:
         condition: service_healthy
     networks:
-      - lc-network
+      - hc-network
 
   blob:
     image: rustfs/rustfs:latest
@@ -147,7 +147,7 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - lc-network
+      - hc-network
 
   # RustFS runs as UID 10001. Set its managed volume ownership before startup.
   blob-permissions:
@@ -157,7 +157,7 @@ services:
     command: ["sh", "-ec", "chown -R 10001:10001 /data"]
     restart: "no"
     networks:
-      - lc-network
+      - hc-network
 
   # E2E test runner — uv image, has Playwright (client lib) + requests.
   # No browsers installed here; chromium runs in the `browser` service
@@ -242,7 +242,7 @@ services:
       backend:
         condition: service_healthy
     networks:
-      - lc-network
+      - hc-network
 
   perses:
     profiles:
@@ -260,7 +260,7 @@ services:
     depends_on:
       - prometheus
     networks:
-      - lc-network
+      - hc-network
 
   postgres-exporter:
     profiles:
@@ -272,10 +272,10 @@ services:
       db:
         condition: service_healthy
     networks:
-      - lc-network
+      - hc-network
 
 networks:
-  lc-network:
+  hc-network:
     driver: bridge
 
 volumes:

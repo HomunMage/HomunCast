@@ -1,4 +1,4 @@
-"""LC-only authentication keeps password login and rejects external credentials."""
+"""HC-only authentication keeps password login and rejects external credentials."""
 
 from urllib.parse import urlparse
 from uuid import uuid4
@@ -62,7 +62,7 @@ def test_password_login_has_no_external_provider_flow(page, admin_token, snapsho
         expect(page.get_by_test_id("workspace-tab-strip")).to_be_visible()
         assert external_requests == []
         page.goto(f"{BASE}/debug")
-        expect(page.get_by_text("LC local", exact=True)).to_be_visible()
+        expect(page.get_by_text("HC local", exact=True)).to_be_visible()
         expect(page.get_by_text("Google Client ID:", exact=True)).to_have_count(0)
         if snapshot:
             page.screenshot(path="/output/local_only_debug.png", full_page=True,

@@ -44,7 +44,7 @@ class MemoryStorage:
                     SELECT count(*) FROM pg_locks
                     WHERE locktype = 'relation' AND pid = (
                         SELECT pid FROM pg_stat_activity
-                        WHERE application_name = 'lc_blob_cleanup'
+                        WHERE application_name = 'hc_blob_cleanup'
                         AND state = 'idle in transaction'
                         LIMIT 1
                     )

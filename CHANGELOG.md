@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.102.0 — 2026-12-31
+
+- **Breaking:** `lc` names are now `hc`: the Compose network (`hc-network`), nginx rate-limit zones,
+  metrics (`hc_*`), the SSO cookie (`hc_sso_session`, so SSO sessions sign in again),
+  `services/hc_auth.py`, and `HC_URL` / `HC_TOKEN` in the view export and import scripts.
+  Dashboards that query `lc_*` metrics must be updated.
+- Fix a fresh database failing to start on current `postgres:18` images: logs go to `log` inside
+  the data directory, not `/var/log/postgresql`.
+- `.agent-skills`: tables are created by clicking in the web frontend with Playwright, never through
+  the API, so PM tables keep their option colors; `lc_api.sh` is now `hc_api.sh` with `hc_*` / `HC_*`.
+
 ## 0.101.0 — 2026-12-26
 
 - Homun Cast is a new project under a new name, so its migration history can start fresh. That is why

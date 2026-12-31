@@ -4,20 +4,20 @@
 # client keeps them from 0.95.0. Run AFTER upgrading, with the file made by
 # export_views.sh.
 #
-#   LC_URL=https://host LC_TOKEN=... bash scripts/import_views.sh views.json
+#   HC_URL=https://host HC_TOKEN=... bash scripts/import_views.sh views.json
 #
 # Needs write access to the workspaces, curl and jq. A table that already has
 # entries in `_config` is skipped, so running it again is safe.
 set -euo pipefail
 shopt -s inherit_errexit
 
-: "${LC_URL:?set LC_URL, e.g. http://localhost:13491}"
-: "${LC_TOKEN:?set LC_TOKEN to an access token}"
+: "${HC_URL:?set HC_URL, e.g. http://localhost:13491}"
+: "${HC_TOKEN:?set HC_TOKEN to an access token}"
 in="${1:?usage: import_views.sh <views.json>}"
 
 call() { # method path [json]
-    curl --fail-with-body -sS -X "$1" -H "Authorization: Bearer $LC_TOKEN" \
-        -H "Content-Type: application/json" ${3:+--data-raw "$3"} "$LC_URL/api/v1$2"
+    curl --fail-with-body -sS -X "$1" -H "Authorization: Bearer $HC_TOKEN" \
+        -H "Content-Type: application/json" ${3:+--data-raw "$3"} "$HC_URL/api/v1$2"
 }
 
 config_table() { # workspace_id -> the _config table as JSON

@@ -1,4 +1,4 @@
-"""LC JWT authentication rejects bad credentials without any provider I/O."""
+"""HC JWT authentication rejects bad credentials without any provider I/O."""
 
 import asyncio
 from datetime import UTC, datetime, timedelta
@@ -10,7 +10,7 @@ from jose import jwt
 
 from config.settings import AppSettings, settings
 from middleware.token import verify_bearer_token
-from services.lc_auth import LOCAL_ALGORITHM, create_lc_access_token
+from services.hc_auth import LOCAL_ALGORITHM, create_hc_access_token
 
 
 def verify(authorization):
@@ -33,8 +33,8 @@ def signed_token(*, expired=False, secret=None, algorithm=LOCAL_ALGORITHM, **cla
     return jwt.encode(payload, secret or settings.jwt_secret_key, algorithm=algorithm)
 
 
-def test_lc_issued_token_is_accepted_without_network():
-    token, _ = create_lc_access_token("test-user")
+def test_hc_issued_token_is_accepted_without_network():
+    token, _ = create_hc_access_token("test-user")
     result = verify(f"Bearer {token}")
     assert result["user_id"] == "test-user"
     assert result["_provider"] == "none"
